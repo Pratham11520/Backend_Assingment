@@ -108,7 +108,7 @@ curl "http://localhost:8000/messages"
 curl "http://localhost:8000/messages?limit=10&offset=20"
 
 # Filter by sender
-curl "http://localhost:8000/messages?from=+919876543210"
+curl "http://localhost:8000/messages?from=%2B919876543210"
 
 # Filter by timestamp
 curl "http://localhost:8000/messages?since=2025-01-15T09:30:00Z"
@@ -117,7 +117,7 @@ curl "http://localhost:8000/messages?since=2025-01-15T09:30:00Z"
 curl "http://localhost:8000/messages?q=Hello"
 
 # Combined filters
-curl "http://localhost:8000/messages?from=+919876543210&since=2025-01-15T09:30:00Z&limit=20"
+curl "http://localhost:8000/messages?from=%2B919876543210&since=2025-01-15T09:30:00Z&limit=20"
 ```
 
 **Response:**
