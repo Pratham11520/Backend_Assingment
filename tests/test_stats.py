@@ -16,11 +16,12 @@ async def seed_message(client: AsyncClient, msg: dict):
     """Helper to seed a message via webhook."""
     body = json.dumps(msg)
     sig = sign(msg)
-    await client.post(
+    response = await client.post(
         "/webhook",
         content=body,
         headers={"Content-Type": "application/json", "X-Signature": sig}
     )
+    assert response.status_code == 200, response.text
 
 
 @pytest.mark.asyncio
@@ -28,9 +29,9 @@ async def test_stats_basic(client: AsyncClient):
     """Test basic stats computation."""
     # Seed data
     messages = [
-        {"message_id": "s1", "from": "+A", "to": "+Z", "ts": "2025-01-01T10:00:00Z"},
-        {"message_id": "s2", "from": "+A", "to": "+Z", "ts": "2025-01-02T10:00:00Z"},
-        {"message_id": "s3", "from": "+B", "to": "+Z", "ts": "2025-01-03T10:00:00Z"},
+        {"message_id": "s1", "from": "+111", "to": "+999", "ts": "2025-01-01T10:00:00Z"},
+        {"message_id": "s2", "from": "+111", "to": "+999", "ts": "2025-01-02T10:00:00Z"},
+        {"message_id": "s3", "from": "+222", "to": "+999", "ts": "2025-01-03T10:00:00Z"},
     ]
     
     for msg in messages:
@@ -48,9 +49,9 @@ async def test_stats_basic(client: AsyncClient):
     
     # Check messages per sender
     assert len(data["messages_per_sender"]) == 2
-    assert data["messages_per_sender"][0]["from"] == "+A"
+    assert data["messages_per_sender"][0]["from"] == "+111"
     assert data["messages_per_sender"][0]["count"] == 2
-    assert data["messages_per_sender"][1]["from"] == "+B"
+    assert data["messages_per_sender"][1]["from"] == "+222"
     assert data["messages_per_sender"][1]["count"] == 1
 
 
