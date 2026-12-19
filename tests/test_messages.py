@@ -87,7 +87,8 @@ async def test_messages_filter_by_from(client: AsyncClient):
         await seed_message(client, msg)
     
     # Filter by from
-    response = await client.get("/messages?from=+111")
+    response = await client.get("/messages", params={"from": "+111"})
+    assert response.status_code == 200
     data = response.json()
     assert data["total"] == 2
     assert all(m["from"] == "+111" for m in data["data"])
